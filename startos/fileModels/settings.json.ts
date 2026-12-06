@@ -121,6 +121,10 @@ const fundingShape = z
   })
   .strip()
 
+// Strict on purpose (`.strip()`), also under start-sdk 4: this file is the daemon's whole config and
+// the shape lists every key the daemon reads, so a key outside it is a leftover. Known leftovers on
+// older installs: `tor_socks` (the package passes the proxy as SWAP_TOR_SOCKS, which wins) and an
+// empty `fee_sp_address` (design 0010, never built). Both are dropped on the first write.
 export const shape = z
   .object({
     btc_node: z.string().catch(''),
