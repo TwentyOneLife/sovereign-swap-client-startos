@@ -3,7 +3,7 @@
 FROM rust@sha256:ed2c95ca377d6571b124b05e75e01207973ded639dce7d5542eb7bcd797e32aa AS builder
 
 ARG SWAP_REPO=https://github.com/TwentyOneLife/sovereign-swap.git
-ARG SWAP_REF=4ee10ed4575820605d51c0762f6f459f0677a427
+ARG SWAP_REF=273bfd587a6bba0271f50d516977b47c361849b7
 
 RUN apt-get -qq update \
  && DEBIAN_FRONTEND=noninteractive apt-get -qq install -y --no-install-recommends ca-certificates git \
