@@ -81,13 +81,14 @@ const nodesSpec = InputSpec.of({
   btc_electrum: Value.text({
     name: 'BTC Electrum server (optional)',
     description:
-      'Optional. An Electrum server (Fulcrum) for BTC, as host:port, e.g. a LAN 192.168.x.x:50001 or a ' +
-      'Tor onion …onion:50001. When set, the client reads BTC chain data and broadcasts through it ' +
-      'instead of the node RPC above; funding and signing still use the node. Leave empty to read ' +
-      'everything from the node.',
+      'Optional. An Electrum server (Fulcrum) for BTC. A StartOS server speaks only TLS: enter ' +
+      'ssl://host:port, e.g. ssl://192.168.x.x:50002 (checked against the BTC node Root CA above) or ' +
+      'ssl://…onion:50002; a plain server is host:port. When set, the client reads BTC chain data ' +
+      'and broadcasts through it instead of the node RPC above; funding and signing still use the ' +
+      'node. Leave empty to read everything from the node.',
     required: false,
     default: DEFAULTS.btc_electrum,
-    placeholder: 'host:50001',
+    placeholder: 'ssl://host:50002',
   }),
   xbtc_node: Value.text({
     name: 'xBTC node RPC',
@@ -131,13 +132,26 @@ const nodesSpec = InputSpec.of({
   xbtc_electrum: Value.text({
     name: 'xBTC Electrum server (optional)',
     description:
-      'Optional. An Electrum server (Shulcrum) for xBTC (Bitcoin Blake2b), as host:port, e.g. a LAN ' +
-      '192.168.x.x:50001 or a Tor onion …onion:50001. When set, the client reads xBTC chain data and ' +
-      'broadcasts through it instead of the node RPC above; funding and signing still use the node. ' +
-      'Leave empty to read everything from the node.',
+      'Optional. An Electrum server (Shulcrum) for xBTC (Bitcoin Blake2b). A StartOS server speaks only ' +
+      'TLS: enter ssl://host:port, e.g. ssl://192.168.x.x:50002 (checked against the xBTC node Root CA ' +
+      'above) or ssl://…onion:50002; a plain server is host:port. When set, the client reads xBTC ' +
+      'chain data and broadcasts through it instead of the node RPC above; funding and signing still ' +
+      'use the node. Leave empty to read everything from the node.',
     required: false,
     default: DEFAULTS.xbtc_electrum,
-    placeholder: 'host:50001',
+    placeholder: 'ssl://host:50002',
+  }),
+  split_electrum: Value.text({
+    name: 'Split lookup Electrum server (optional)',
+    description:
+      'Optional. A Shulcrum server for xBTC (Bitcoin Blake2b), as ssl://host:port (a StartOS server ' +
+      'speaks only TLS; on the LAN it is checked against the xBTC node Root CA above), used only by ' +
+      "the Split tab's Find, which then lists an address's coins in seconds instead of scanning the node for up " +
+      'to an hour. Swaps keep reading from the node. Every coin it lists is checked again on the node. ' +
+      'Leave empty to use the xBTC Electrum server above, if set, otherwise the node scan.',
+    required: false,
+    default: DEFAULTS.split_electrum,
+    placeholder: 'ssl://host:50002',
   }),
 })
 
