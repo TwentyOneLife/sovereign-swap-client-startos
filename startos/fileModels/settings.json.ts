@@ -63,6 +63,9 @@ export const DEFAULTS = {
   // still use the node.
   btc_electrum: '',
   xbtc_electrum: '',
+  // Optional BTC (Blake2b) Electrum endpoint used only by the split address lookup (design 0033);
+  // swaps keep reading from the node. Empty falls back to xbtc_electrum, then to the node scan.
+  split_electrum: '',
   price_reference: false,
   // Voluntary fee, on by default, paying the project's per-chain addresses (design 0013). The fee is
   // part of the offer terms and the counterparty verifies it; an operator can change the addresses or
@@ -150,6 +153,7 @@ export const shape = z
     xbtc_rpc_ca: z.string().catch(''),
     btc_electrum: z.string().catch(''),
     xbtc_electrum: z.string().catch(''),
+    split_electrum: z.string().catch(''),
     price_reference: z.boolean().catch(false),
     fee_enabled: z.boolean().catch(true), // DEFAULTS.fee_enabled is true: an update with the field
     // absent must keep the fee on (opt-out), not silently flip it off.

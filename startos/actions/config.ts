@@ -139,6 +139,17 @@ const nodesSpec = InputSpec.of({
     default: DEFAULTS.xbtc_electrum,
     placeholder: 'host:50001',
   }),
+  split_electrum: Value.text({
+    name: 'Split lookup Electrum server (optional)',
+    description:
+      'Optional. A Shulcrum server for xBTC (Bitcoin Blake2b), as host:port, used only by the Split ' +
+      "tab's Find, which then lists an address's coins in seconds instead of scanning the node for up " +
+      'to an hour. Swaps keep reading from the node. Every coin it lists is checked again on the node. ' +
+      'Leave empty to use the xBTC Electrum server above, if set, otherwise the node scan.',
+    required: false,
+    default: DEFAULTS.split_electrum,
+    placeholder: 'host:50001',
+  }),
 })
 
 export const nodes = sdk.Action.withInput(
