@@ -13,7 +13,7 @@ WORKDIR /build
 RUN git clone "$SWAP_REPO" src && cd src && git checkout "$SWAP_REF"
 RUN cd src && cargo build --locked --release --bin sovereign-swap-daemon
 
-FROM debian:bookworm-slim@sha256:40b107342c492725bc7aacbe93a49945445191ae364184a6d24fedb28172f6f7 AS final
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS final
 # curl: the opt-in price reference fetches the nonkyc ticker over Tor via curl (degrades gracefully
 # if absent). ca-certificates for TLS to the exchange.
 RUN apt-get -qq update \
