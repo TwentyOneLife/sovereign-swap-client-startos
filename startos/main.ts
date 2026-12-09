@@ -24,18 +24,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
   const container = sdk.SubContainer.of(
     effects,
     { imageId: 'client' },
-    sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
-      subpath: null,
-      mountpoint: '/mnt/client',
-      readonly: false,
-    })
-    .mountVolume({
-      volumeId: 'split',
-      subpath: null,
-      mountpoint: '/mnt/split',
-      readonly: false,
-    }),
+    sdk.Mounts.of()
+      .mountVolume({
+        volumeId: 'main',
+        subpath: null,
+        mountpoint: '/mnt/client',
+        readonly: false,
+      })
+      .mountVolume({
+        volumeId: 'split',
+        subpath: null,
+        mountpoint: '/mnt/split',
+        readonly: false,
+      }),
     'client',
   )
 
