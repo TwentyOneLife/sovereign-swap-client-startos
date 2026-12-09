@@ -29,6 +29,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
       subpath: null,
       mountpoint: '/mnt/client',
       readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'split',
+      subpath: null,
+      mountpoint: '/mnt/split',
+      readonly: false,
     }),
     'client',
   )
@@ -46,6 +52,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
         SWAP_API_BIND: `0.0.0.0:${port}`,
         SWAP_API_TRUST_NETWORK: '1',
         SWAP_DATA_DIR: '/mnt/client',
+        // The split token (OSS design 0037): the daemon creates it here on first start (mode 600) and
+        // loads it afterwards. It opens only the split calls. Nothing reads it until the web package
+        // mounts this volume in live mode. Delete the file and restart to rotate it.
+        SWAP_SPLIT_TOKEN_FILE: '/mnt/split/token',
         SWAP_TOR_SOCKS: torSocks,
         SWAP_USERNAME: settings?.web_username || 'sovereign',
         SWAP_PASSWORD: settings?.web_password || '',

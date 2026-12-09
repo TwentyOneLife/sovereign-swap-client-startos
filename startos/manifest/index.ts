@@ -10,7 +10,9 @@ export const manifest = setupManifest({
   marketingUrl: 'https://twentyone.life',
   donationUrl: 'https://twentyone.life',
   description: { short, long },
-  volumes: ['main'],
+  // `split` holds only the split token file (web design 0004 Decision 8), so the web package can
+  // mount it read-only without seeing `main` (the wallet and the operator token).
+  volumes: ['main', 'split'],
   images: {
     client: {
       source: { dockerBuild: { dockerfile: 'Dockerfile', workdir: '.' } },
