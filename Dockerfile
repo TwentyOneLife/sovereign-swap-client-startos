@@ -1,6 +1,6 @@
 # Builds sovereign-swap-daemon from source, pinned, so the chain from source to the running client
 # stays auditable. rust:1-slim-bookworm pinned by digest (Dependabot follows the tag beside it).
-FROM rust@sha256:ed2c95ca377d6571b124b05e75e01207973ded639dce7d5542eb7bcd797e32aa AS builder
+FROM rust@sha256:6b610a3d7898d4531aee71ec90b7ac072f128c323e5719af8ff8a97fd1fbe663 AS builder
 
 ARG SWAP_REPO=https://github.com/TwentyOneLife/sovereign-swap.git
 ARG SWAP_REF=5bc0e2b7e23be303058c03c0c06db57dbf0daf4b
